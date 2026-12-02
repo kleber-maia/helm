@@ -1,8 +1,27 @@
-<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+<?xml version="1.0" standalone="yes"?>
+<!-- sparkle-sign-warning:
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
---><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+-->
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>Helm</title>
+        <item>
+            <title>1.0b23</title>
+            <pubDate>Wed, 02 Dec 2026 13:13:26 -0500</pubDate>
+            <sparkle:version>23</sparkle:version>
+            <sparkle:shortVersionString>1.0b23</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>SwiftTerm update</h2>
+<ul>
+  <li>Updated the embedded terminal engine from SwiftTerm 1.99.4 to 1.99.5.</li>
+  <li>Includes upstream improvements to macOS input-method positioning, mouse pointers and links, font fallback, renderer memory use, and terminal graphics bounds checks.</li>
+</ul>
+<p>For Apple Silicon on macOS 26 or later. This beta is ad-hoc signed and is not notarized.</p>
+<p>Save active terminal work before accepting an update that installs and relaunches Helm.</p>
+]]></description>
+            <enclosure url="https://github.com/kleber-maia/helm/releases/download/v1.0b23/Helm-1.0b23-arm64.zip" length="9570743" type="application/octet-stream" sparkle:edSignature="9iLDVwkZnjF3IKpyuD/B2n8CFFGtSsmh2Oo7x3Ei/bqIxEVDlTtViK22m/HkV9RPMB7EFAR6oZsmi0szH5gvBg=="/>
+        </item>
         <item>
             <title>1.0b22</title>
             <pubDate>Wed, 25 Nov 2026 21:21:27 -0500</pubDate>
@@ -18,10 +37,11 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 </ul>
 <p>Install this version manually once to enable future in-app updates. Save terminal work before relaunching.</p>
 ]]></description>
-            <enclosure url="https://github.com/kleber-maia/helm/releases/download/v1.0b22/Helm-1.0b22-arm64.zip" length="9497085" type="application/octet-stream" sparkle:edSignature="Ry5Gm5+Etnh9H5u77b/PEpau686Euy3iz7QlwXxQ9vgBUcPsUlg9OLlU/vh1xLz8LllyiX7jfCBvNTpJvR7LDw=="></enclosure>
+            <enclosure url="https://github.com/kleber-maia/helm/releases/download/v1.0b22/Helm-1.0b22-arm64.zip" length="9497085" type="application/octet-stream" sparkle:edSignature="Ry5Gm5+Etnh9H5u77b/PEpau686Euy3iz7QlwXxQ9vgBUcPsUlg9OLlU/vh1xLz8LllyiX7jfCBvNTpJvR7LDw=="/>
         </item>
     </channel>
-</rss><!-- sparkle-signatures:
-edSignature: FyVjBWAJ1Juunkt7+IRMef72oToXcvFcPZUtTREnt2VAhFa8XzZ/jpUqghJKGtB8oxyhLlLVGLoM4UHL7UPZDg==
-length: 1570
+</rss>
+<!-- sparkle-signatures:
+edSignature: ygUU7Z3cDRrarHmGA9a91iUs/bhXn3ITnON/YFwUo89DVBhmwJK3KFBJXKkl4f1aO2NC+galgt9IRUfD+VDKCg==
+length: 2785
 -->
