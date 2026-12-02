@@ -137,7 +137,7 @@ swiftlint lint Helm/
 ### Setup Requirements
 
 1. **libgit2**: Install via Homebrew (`brew install libgit2`) or build from source with `./build_libgit2.sh`.
-2. **Code signing**: Either delete the "Code Signing Identity" build setting in the Application target, or create `Xcode-config/DEVELOPMENT_TEAM.xcconfig` containing `DEVELOPMENT_TEAM = <Your TeamID>`.
+2. **Code signing**: Preserve the checkout's configured signing settings. The current macOS build uses ad-hoc signing; Developer ID signing and notarization are separate capabilities. Change signing or team settings only with explicit instruction.
 3. **Apple Silicon**: Set the build destination to "My Mac" (not Rosetta).
 4. **Node.js**: Required only if modifying `Helm/html-build/` web assets.
 
@@ -158,7 +158,7 @@ Dependencies are managed via **Xcode's Swift Package Manager integration** (no `
 | Package | Source | Purpose |
 |---------|--------|---------|
 | FakedMacro | `https://github.com/Uncommon/FakedMacro` (main branch) | Macro to generate fake test doubles |
-| SwiftTerm | `https://github.com/migueldeicaza/SwiftTerm.git` (1.99.3+) | Embedded terminal emulator |
+| SwiftTerm | `https://github.com/migueldeicaza/SwiftTerm.git` (1.99.5+) | Embedded terminal emulator |
 
 Native dependencies:
 
@@ -252,6 +252,33 @@ The `@Faked` macro (from the `FakedMacro` package) auto-generates test doubles a
    authorized commit or merge. Do not commit, merge, push or publish merely
    because the review build exists.
 
+For documentation-only changes, check the text, links and command syntax;
+an app build or UI handoff is not needed.
+
+### Release requests
+
+- For an explicit **update and release** request, carry the task through the
+  authorized tests, review, version bump, Release build, signing, tag, push,
+  publication and public verification. Later explicit user authorization
+  supersedes earlier task restrictions within that scope; do not repeatedly
+  request the same approval. Respect tool approval denials and surface the
+  exact blocked action and reason rather than trying another publication route.
+- Follow [updates/README.md](updates/README.md). Use Terminal and GitHub CLI
+  (`gh`) for releases. If `gh` is missing, install an official, checksum-verified
+  build locally under ignored `build/tools/` or use an available package manager.
+  Reuse valid CLI authentication; otherwise start `gh auth login` and give the
+  user its device URL and fresh code. Do not default to an in-app browser handoff.
+- Let the user complete actual GitHub authentication and Keychain prompts.
+  Identify the requesting tool and existing signing account. Do not export keys,
+  change Keychain access rules, or replace a scoped approval with a global bypass.
+- For package-plugin validation failures and stale precompiled headers, use the
+  focused recovery in [CONTRIBUTING.md](CONTRIBUTING.md#package-updates-and-plugin-trust).
+  Keep package, plugin and macro validation enabled.
+- Preserve unrelated changes, active apps and terminal sessions. Keep release
+  notes, logs and verification evidence under ignored `build/`; temporary files
+  and pending processes may disappear between sessions. Inspect existing local
+  and public artifacts before resuming an interrupted release.
+
 ## Testing Strategy
 
 **Current state:** `HelmTests` runs through the shared Helm scheme without
@@ -328,4 +355,5 @@ edge-case test where practical.
 - `README.md` — Project introduction and feature overview
 - `ARCHITECTURE.md` — Detailed architecture guide
 - `CONTRIBUTING.md` — Build walkthrough and code style details
+- `updates/README.md` — Terminal release, authentication, signing and publication
 - `Usage Notes.md` — Notes on in-progress features

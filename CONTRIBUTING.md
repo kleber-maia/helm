@@ -8,12 +8,12 @@ Helm uses libgit2 (currently version 1.3.0) for most Git operations, which it ex
 
 If you are building on an Apple Silicon computer (eg one with an M1 or M2 processor), you should have the build set to "My Mac" rather than "My Mac (Rosetta)" or "Any Mac". The Rosetta (Intel) build will only work if you also have the Intel versions of the Homebrew-installed libraries, and the libgit2 build script currently doesn't support a universal (Any Mac) build. 
 
-**IMPORTANT:** If you do not have an Apple ID with a developer account for code signing Mac apps, the build  will fail with a code signing error. To work around this, you can delete the "Code Signing Identity" build setting of the "Application" target to work around the issue.
-
-**Alternatively**, if you do have a developer account, you can create the file "Xcode-config/DEVELOPMENT_TEAM.xcconfig" with the following build setting as its content:
-> DEVELOPMENT_TEAM = [Your TeamID]
-
-For a more detailed description of this, you can have a look at the comments within the file "Xcode-config/Shared.xcconfig". 
+Preserve the checkout's code-signing configuration. Its current macOS builds
+use ad-hoc signing, so the absence of a Developer ID identity does not require
+changing the project to build locally or follow the existing beta release
+workflow. Developer ID signing and notarization are separate capabilities.
+Change signing or team settings only when explicitly requested; the comments
+in `Xcode-config/Shared.xcconfig` describe developer-specific configuration.
 
 ### Building and running the same app
 
@@ -41,11 +41,6 @@ No manual Xcode location setup is needed. The script also keeps intermediate
 files and package checkouts in `build/DerivedData`; direct builds may use
 Xcode's default cache locations for those files.
 
-SwiftTerm 1.99.3 includes a build-tool plugin that generates version and
-terminal-capability information. If Xcode reports that
-`SwiftTermBuildInfoPlugin` must be enabled, trust and enable that plugin in
-Xcode before building from the command line.
-
 A successful build does not replace the code loaded by a running Helm process.
 After the build succeeds, preserve any active terminal work, quit the existing
 Helm instance, and launch the exact newly built app:
@@ -56,13 +51,79 @@ open "$PWD/build/DerivedData/Build/Products/Debug/Helm.app"
 
 Avoid launching by app name (`open -a Helm`) or a Dock icon when verifying a
 change, since either can select another copy. To confirm the running binary,
-open Activity Monitor, search for Helm, and double-click its main process.
-Executable Path should be this checkout's
+use `ps -axo pid,ppid,comm`. Its executable path must be this checkout's
 `build/DerivedData/Build/Products/Debug/Helm.app/Contents/MacOS/Helm`.
+Do not interrupt active terminal sessions to obtain a UI check; report the
+remaining visual check if a safe relaunch is unavailable.
 
 Reproduce the changed UI behavior in that newly launched app. Report build
 success separately from UI verification; if you did not relaunch and check the
 app, say so explicitly.
+
+### Package updates and plugin trust
+
+Verify the official upstream tag and full commit before updating a dependency.
+Inspect changes to its manifest, plugins and generators before executing a
+build. `Package.resolved` is ignored in this repository: update the project
+requirement and verify the local resolved version and checkout revision.
+
+SwiftTerm includes `SwiftTermBuildInfoPlugin`, which generates version and
+terminal-capability information. A new package revision can require new trust
+even when the plugin source is unchanged. If the build summary only says
+`Validate plug-in` failed, inspect the detailed `.xcactivitylog` under
+`build/DerivedData/Logs/Build/`; it can report the previous trusted fingerprint.
+
+Xcode can enable the plugin through its UI. If that UI is unavailable, an
+explicit user approval for the exact verified revision can instead be recorded
+in the existing per-user plugin trust store. The [SwiftPM maintainer's guidance]
+identifies `~/.swiftpm/security/plugins.json` and the parent package commit as
+the fingerprint. On this Mac that path resolves to
+`~/Library/org.swift.swiftpm/security/plugins.json`.
+
+The verified SwiftTerm 1.99.5 record is:
+
+```json
+{
+  "fingerprint": "ec2cb009ad72ff56ef7046c5977278ea674f4f85",
+  "packageIdentity": "swiftterm",
+  "targetName": "SwiftTermBuildInfoPlugin"
+}
+```
+
+Only record a revision the user has approved; do not ask again for an approval
+already given in the session. Back up the existing store privately, preserve
+its entries and file mode, and use atomic replacement after checking that the
+original state has not changed. On Xcode 27.2, the first matching package and
+target record took precedence: appending the new record after an older one
+still failed validation. Place the approved active revision **before** older
+records for the same package and target, retaining those older records.
+
+Rerun the normal build with validation enabled. If validation still fails,
+safely revert only your write and inspect the detailed error. Do not edit
+`macros.json`, disable validation, or change global trust settings.
+
+[SwiftPM maintainer's guidance]: https://forums.swift.org/t/how-do-i-get-xcode-to-programmatically-trust-a-specific-build-tool-plugin-for-ci/61331
+
+### Stale precompiled headers after a package update
+
+If Clang specifically reports that a module map changed since
+`Helm-Prefix.pch.gch` was built, stop concurrent builds and move aside only the
+generated precompiled-header cache, then rerun the same build command:
+
+```bash
+mkdir -p build/cache-backups
+mv build/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders \
+  "build/cache-backups/PrecompiledHeaders-$(date +%Y%m%d-%H%M%S)"
+```
+
+This recovered the 1.0b23 Release build. Keep the package checkouts, normal
+product directory and validation settings intact; do not start by deleting
+all of DerivedData.
+
+### Releasing
+
+Follow [Publishing Helm updates](updates/README.md) for the Terminal workflow,
+GitHub CLI authentication, existing Sparkle key and public verification.
 
 ## Testing
 
