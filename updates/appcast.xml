@@ -6,6 +6,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Helm</title>
         <item>
+            <title>1.0b24</title>
+            <pubDate>Tue, 08 Dec 2026 18:31:09 -0500</pubDate>
+            <sparkle:version>24</sparkle:version>
+            <sparkle:shortVersionString>1.0b24</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>SwiftTerm update</h2>
+<p>Helm’s embedded terminal now uses SwiftTerm 1.99.6.</p>
+<p>For Apple Silicon on macOS 26 or later. This beta is ad-hoc signed and is not notarized. The ZIP and appcast use Helm’s existing Sparkle signing key.</p>
+<p>Save active terminal work before accepting an update that installs and relaunches Helm.</p>
+]]></description>
+            <enclosure url="https://github.com/kleber-maia/helm/releases/download/v1.0b24/Helm-1.0b24-arm64.zip" length="9578197" type="application/octet-stream" sparkle:edSignature="TRU3GKWcNsIpsMsoNV0gtckUxvVUnsgXu4ZUvyMLtkbrr4O9C+pUdOCoMZ/+GWNBeq8mK5glUFm1CE0Sbi2aDg=="/>
+        </item>
+        <item>
             <title>1.0b23</title>
             <pubDate>Wed, 02 Dec 2026 13:13:26 -0500</pubDate>
             <sparkle:version>23</sparkle:version>
@@ -42,6 +56,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: ygUU7Z3cDRrarHmGA9a91iUs/bhXn3ITnON/YFwUo89DVBhmwJK3KFBJXKkl4f1aO2NC+galgt9IRUfD+VDKCg==
-length: 2785
+edSignature: W2+nAv3lluk7gDXWDLpvL1lMMLy6iE1ya4OaU4g1M2HfO8+vqyBa3vkohm2aI6yDvREiG/3Jwyw5IiR6GhPQDA==
+length: 3864
 -->
