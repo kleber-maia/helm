@@ -80,8 +80,8 @@ identifies `~/.swiftpm/security/plugins.json` and the parent package commit as
 the fingerprint. On this Mac that path resolves to
 `~/Library/org.swift.swiftpm/security/plugins.json`.
 
-The project pins SwiftTerm to 1.99.6. Its upstream tag `v1.99.6` resolves to
-`2ac12e98beadedc67cd56e622285a38f369075b8`. Plugin approval is specific to
+The project pins SwiftTerm to 1.99.7. Its upstream tag `v1.99.7` resolves to
+`4e2b1d2a1f839d541c09868b84978a22144ccbd1`. Plugin approval is specific to
 that package revision and requires separate authorization.
 
 The following trust record is specific to SwiftTerm 1.99.5:
