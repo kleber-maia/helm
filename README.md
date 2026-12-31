@@ -23,7 +23,11 @@ it checks hourly. To check immediately, choose **Helm → Check for Updates…**
 Helm downloads the signed GitHub release and installs and relaunches when you
 accept the update. Save terminal work before relaunching.
 
-Maintainers: [how to publish a signed update](updates/README.md).
+Some releases are published on GitHub only, without a Sparkle signature, and
+are not offered by **Check for Updates…**. v1.0b25 is one of these: download its
+ZIP, quit Helm and replace the app manually. The release notes identify them.
+
+Maintainers: [how to publish a release](updates/README.md).
 
 ## Highlights
 

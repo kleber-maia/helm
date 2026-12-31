@@ -127,7 +127,8 @@ all of DerivedData.
 ### Releasing
 
 Follow [Publishing Helm updates](updates/README.md) for the Terminal workflow,
-GitHub CLI authentication, existing Sparkle key and public verification.
+GitHub CLI authentication, existing Sparkle key and public verification. It
+also covers GitHub-only releases made without the Sparkle key.
 
 ## Testing
 

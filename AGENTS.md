@@ -268,6 +268,9 @@ an app build or UI handoff is not needed.
   build locally under ignored `build/tools/` or use an available package manager.
   Reuse valid CLI authentication; otherwise start `gh auth login` and give the
   user its device URL and fresh code. Do not default to an in-app browser handoff.
+- If the Sparkle key is unavailable, stop and tell the user. Publish without it
+  only when they explicitly choose the GitHub-only release in
+  `updates/README.md`; leave the signed appcast unchanged.
 - Let the user complete actual GitHub authentication and Keychain prompts.
   Identify the requesting tool and existing signing account. Do not export keys,
   change Keychain access rules, or replace a scoped approval with a global bypass.

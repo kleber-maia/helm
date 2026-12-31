@@ -6,6 +6,14 @@ installation and relaunch; running terminal processes are not restored.
 The signed appcast on this branch is the index, and ZIPs come from tagged
 GitHub Releases, including prereleases. GitHub's `/releases/latest` omits betas.
 
+There are two ways to publish:
+
+- **Signed update:** the full workflow below. It needs the Sparkle key and
+  updates the appcast, so installed copies offer the release.
+- **[GitHub-only release](#github-only-release-without-the-sparkle-key):** no
+  Sparkle signature or appcast entry. Users download and install it manually.
+  v1.0b25 was published this way.
+
 ## Terminal preflight
 
 Use Terminal and GitHub CLI (`gh`) for this workflow. Reuse a working login.
@@ -203,6 +211,37 @@ first; resume the missing steps rather than recreating or overwriting them.
    For an install smoke test, use disposable copies and a test signing key;
    never publish fixtures or bad signatures. Include rejected downloads,
    install/relaunch and session restoration as appropriate.
+
+## GitHub-only release without the Sparkle key
+
+Use this only when the maintainer explicitly chooses to release without the
+`group.soft.HelmIDE` key. "Unsigned" here means no Sparkle signature: the app
+keeps its ad-hoc code signature and is not notarized.
+
+1. Follow [Prepare a release](#prepare-a-release) steps 1 and 2, including the
+   tests, Release build, `codesign` and `lipo` checks. Skip step 3 and
+   `prepare-release.py`, which require the key.
+2. Package the built app and write `notes.md`. State in the notes that the
+   release has no Sparkle signature, is not offered by the in-app updater and
+   must be installed manually:
+
+   ```bash
+   mkdir -p "$helm_release_dir"
+   ditto -c -k --sequesterRsrc --keepParent \
+     build/DerivedData/Build/Products/Release/Helm.app \
+     "$helm_release_dir/Helm-${helm_version}-arm64.zip"
+   (cd "$helm_release_dir" && \
+     shasum -a 256 "Helm-${helm_version}-arm64.zip" > SHA256SUMS)
+   ```
+
+3. Follow [Publish and verify](#publish-and-verify) steps 1 and 2. Skip steps 3
+   and 4, and leave `updates/appcast.xml` unchanged: installed copies reject
+   unsigned feeds and archives, and any edit invalidates the feed's signature.
+
+The version and build number are then used. Do not replace the ZIP or retag to
+add a signature later; publish the next signed update with a higher build.
+
+## Signing requirements
 
 Helm requires signature verification for the feed and for the ZIP before
 extraction. A new key cannot simply replace the existing key for clients that
