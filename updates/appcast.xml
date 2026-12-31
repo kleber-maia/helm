@@ -6,6 +6,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Helm</title>
         <item>
+            <title>1.0b26</title>
+            <pubDate>Wed, 30 Dec 2026 20:48:40 -0500</pubDate>
+            <sparkle:version>26</sparkle:version>
+            <sparkle:shortVersionString>1.0b26</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Helm 1.0b26 brings the SwiftTerm 1.99.7 changes from 1.0b25 to <strong>Helm → Check for Updates…</strong>. SwiftTerm 1.99.7 improves resizing and scrollback, text selection and copying, search, keyboard handling, and terminal images.</p>
+<p>Save active terminal work before installing the update.</p>
+]]></description>
+            <enclosure url="https://github.com/kleber-maia/helm/releases/download/v1.0b26/Helm-1.0b26-arm64.zip" length="9616684" type="application/octet-stream" sparkle:edSignature="B9SyiPF+io/sXtC44mfV8khYBQPx4r8IAQFjssms/s4CAqoYuElHyMUkNFTmATWHylJrmQVF0rexXhcLx8nHCA=="/>
+        </item>
+        <item>
             <title>1.0b24</title>
             <pubDate>Tue, 08 Dec 2026 18:31:09 -0500</pubDate>
             <sparkle:version>24</sparkle:version>
@@ -56,6 +68,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: W2+nAv3lluk7gDXWDLpvL1lMMLy6iE1ya4OaU4g1M2HfO8+vqyBa3vkohm2aI6yDvREiG/3Jwyw5IiR6GhPQDA==
-length: 3864
+edSignature: fm11q5932xsZtrcjCecz0X83pA7jc4XyBOy/cVsNzSMJ6JxylmmM7q7u1FJPEEqmGj8wHEioFTXoq5NU6zxSDw==
+length: 4910
 -->
